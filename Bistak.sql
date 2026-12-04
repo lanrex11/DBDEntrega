@@ -1,4 +1,4 @@
-//1.Ariketa
+--1.Ariketa
 CREATE OR REPLACE VIEW MOTOR_INDARTSUAK AS
 SELECT Motor_Izena, Erregaia, Bolumena, Potentzia
 FROM MOTOR
@@ -11,7 +11,7 @@ INSERT INTO MOTOR_INDARTSUAK VALUES('Diesel-180', 'Diesel', 3.00, 180);
 
 select * from MOTOR_INDARTSUAK;
 
-//2.Ariketa
+--2.Ariketa
 CREATE OR REPLACE VIEW PERTSONA_GIDA_BAIMENA AS
 SELECT p.NAN, p.Izena, b.Mota, b.Iraungitze_data
 FROM PERTSONA p INNER JOIN BAIMENA b ON p.NAN = b.NAN;
@@ -19,7 +19,7 @@ FROM PERTSONA p INNER JOIN BAIMENA b ON p.NAN = b.NAN;
 select * from PERTSONA_GIDA_BAIMENA
 
 
-//3.Ariketa
+--3.Ariketa
 CREATE OR REPLACE VIEW IBILGAILU_INDARTSUAK AS
 SELECT I.Matrikula, MI.Motor_Izena, MI.Erregaia, P.NAN, P.Izena, P.Abizena1, P.Abizena2
 FROM MOTOR_INDARTSUAK MI INNER JOIN IBILGAILUA I ON MI.Motor_Izena = I.Motor_Izena 
