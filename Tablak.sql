@@ -50,7 +50,7 @@ CREATE TABLE LANGILE_SARITUAK (
 );
 
 -- =========================
--- MOTOR e IBILGAILUA
+-- MOTOR eta IBILGAILUA
 -- =========================
 CREATE TABLE MOTOR (
     Motor_izena  VARCHAR(50) PRIMARY KEY,
@@ -65,14 +65,14 @@ CREATE TABLE IBILGAILUA (
     Matrikulazio_urtea  INT,
     Transmisioa         VARCHAR(30),
     Motor_izena         VARCHAR(50) NOT NULL,
-    NAN                 VARCHAR(9)  NOT NULL,   -- propietario (JABEA DA)
+    NAN                 VARCHAR(9)  NOT NULL,   -- (JABEA DA)
     Noiztik             DATE,
     FOREIGN KEY (Motor_izena) REFERENCES MOTOR(Motor_izena),
     FOREIGN KEY (NAN)         REFERENCES GIDARI(NAN)
 );
 
 -- =========================
--- Especializaciones de IBILGAILUA
+-- IBILGAILUA espezializazioak
 -- =========================
 CREATE TABLE AUTOA (
     Bastidore_zenbakia    VARCHAR(30) PRIMARY KEY,
@@ -107,13 +107,13 @@ CREATE TABLE PICK_UP (
 );
 
 -- =========================
--- Relaciones
+-- Erlazioak
 -- =========================
 CREATE TABLE GIDATZEN_DU (
     NAN                 VARCHAR(9),
     Bastidore_zenbakia  VARCHAR(30),
     PRIMARY KEY (NAN, Bastidore_zenbakia),
-    FOREIGN KEY (NAN) REFERENCES PERTSONA(NAN),
+    FOREIGN KEY (NAN) REFERENCES GIDARI(NAN),
     FOREIGN KEY (Bastidore_zenbakia) REFERENCES IBILGAILUA(Bastidore_zenbakia)
 );
 
@@ -126,6 +126,6 @@ CREATE TABLE KONPONKETA (
     PRIMARY KEY (Bastidore_zenbakia, Hasiera_data),
     FOREIGN KEY (Bastidore_zenbakia) REFERENCES IBILGAILUA(Bastidore_zenbakia)
         ON DELETE CASCADE,
-    FOREIGN KEY (GNAN) REFERENCES PERTSONA(NAN),
-    FOREIGN KEY (MNAN) REFERENCES PERTSONA(NAN)
+    FOREIGN KEY (GNAN) REFERENCES GIDARI(NAN),
+    FOREIGN KEY (MNAN) REFERENCES MEKANIKO(NAN)
 );

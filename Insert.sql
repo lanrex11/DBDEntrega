@@ -88,7 +88,7 @@ INSERT INTO IBILGAILUA (Bastidore_zenbakia, Matrikula, Matrikulazio_urtea, Trans
 -- AUTOA / KAMIOIA / MOTOA / PICK_UP
 -- =========================
 INSERT INTO AUTOA (Bastidore_zenbakia, Ateak, Karrozeria_mota, Maletegiaren_bolumena) VALUES ('BAS-001', 5, 'Familiarra', 450.00);
-INSERT INTO AUTOA (Bastidore_zenbakia, Ateak, Karrozeria_mota, Maletegiaren_bolumena) VALUES ('BAS-002', 3, 'Coupé',      320.00);
+INSERT INTO AUTOA (Bastidore_zenbakia, Ateak, Karrozeria_mota, Maletegiaren_bolumena) VALUES ('BAS-002', 2, 'Coupé',      320.00);
 INSERT INTO AUTOA (Bastidore_zenbakia, Ateak, Karrozeria_mota, Maletegiaren_bolumena) VALUES ('BAS-005', 4, 'Pick-up',    600.00);
 INSERT INTO AUTOA (Bastidore_zenbakia, Ateak, Karrozeria_mota, Maletegiaren_bolumena) VALUES ('BAS-006', 5, 'Sedan',      500.00);
 

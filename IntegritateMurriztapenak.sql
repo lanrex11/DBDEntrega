@@ -23,3 +23,33 @@ ALTER TABLE LANGILE_SARITUAK ADD CONSTRAINT LS_HILABETEA_CK CHECK (Hilabetea IN
  
  -- Baldintza hausten duena: iraungitze data jaurtitze data baino lehen 
 INSERT INTO LANGILE_SARITUAK (NAN, Diru_Kopurua, Hilabetea) VALUES ('88888888H', 500, 'URT')
+
+--4: Karroreria mota --> Ate kopurua 
+ALTER TABLE AUTOA
+ADD CONSTRAINT AUTOA_KARROZERIA_ATEAK
+CHECK (
+    (Karrozeria_mota <> 'Coupé' OR Ateak = 2)
+    AND
+    (Karrozeria_mota <> 'Sedan' OR Ateak = 4)
+    AND
+    (Karrozeria_mota <> 'Familiarra' OR Ateak = 5)
+);
+--Baldintza hausten dutenak
+INSERT INTO AUTOA VALUES ('BAST004', 4, 'Coupé', 350.50);
+INSERT INTO AUTOA VALUES ('BAST005', 2, 'Sedan', 450.00);
+INSERT INTO AUTOA VALUES ('BAST006', 4, 'Familiarra', 600.00);
+
+--5: Ate kopurua 1 eta 7 artean
+ALTER TABLE AUTOA
+ADD CONSTRAINT AUTOA_ATE_KOP
+CHECK (Ateak BETWEEN 1 AND 7);
+
+INSERT INTO AUTOA VALUES ('BAST067', 8, 'Gran Coupé', 600.00);
+
+--6: PK aldatu baimen-berritzeak onartzeko
+ALTER TABLE BAIMENA 
+    DROP PRIMARY KEY; 
+ALTER TABLE BAIMENA 
+    ADD CONSTRAINT BAIMENA_PK 
+    PRIMARY KEY (Mota, NAN, Jaurtitze_data); 
+
