@@ -1,7 +1,7 @@
 -- =========================
 -- PERTSONA
 -- =========================
-INSERT INTO PERTSONA (NAN, Izena, Abizena1, Abizena2, Jaiotze_data) VALUES ('11111111A', 'Mikel', 'Etxeberria', 'Goikoetxea', DATE '1985-03-12');
+INSERT INTO PERTSONA (NAN, Izena, Abizena1, Abizena2, Jaiotze_data) VALUES ('11111111A', 'Mikel', 'Etxeberria', 'Goikoetxea',  DATE '1985-03-12');
 INSERT INTO PERTSONA (NAN, Izena, Abizena1, Abizena2, Jaiotze_data) VALUES ('22222222B', 'Ane',   'Garmendia',  'Urrutia',     DATE '1990-07-25');
 INSERT INTO PERTSONA (NAN, Izena, Abizena1, Abizena2, Jaiotze_data) VALUES ('33333333C', 'Jon',   'Aguirre',    'Zubiria',     DATE '1978-11-02');
 INSERT INTO PERTSONA (NAN, Izena, Abizena1, Abizena2, Jaiotze_data) VALUES ('44444444D', 'Leire', 'Ibarra',     'Mendizabal',  DATE '1995-01-30');
@@ -9,6 +9,7 @@ INSERT INTO PERTSONA (NAN, Izena, Abizena1, Abizena2, Jaiotze_data) VALUES ('555
 INSERT INTO PERTSONA (NAN, Izena, Abizena1, Abizena2, Jaiotze_data) VALUES ('66666666F', 'Maite', 'Olabarria',  'Arana',       DATE '1988-05-19');
 INSERT INTO PERTSONA (NAN, Izena, Abizena1, Abizena2, Jaiotze_data) VALUES ('77777777G', 'Unai',  'Sarasola',   'Zurutuza',    DATE '1975-12-08');
 INSERT INTO PERTSONA (NAN, Izena, Abizena1, Abizena2, Jaiotze_data) VALUES ('88888888H', 'Nerea', 'Uriarte',    'Lasa',        DATE '1992-04-03');
+INSERT INTO PERTSONA (NAN, Izena, Abizena1, Abizena2, Jaiotze_data) VALUES ('99999999I', 'Joseba', 'Agirre',    'Lasa',        DATE '1960-03-20');
 
 -- =========================
 -- TELEFONO_ZENBAKIA

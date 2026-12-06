@@ -97,10 +97,9 @@ SELECT * FROM LANGILE_SARITUAK;
 CREATE OR REPLACE TRIGGER IBILGAILUA_JABE_BERRIA
 BEFORE UPDATE OF NAN ON IBILGAILUA
 FOR EACH ROW
+WHEN (NEW.NAN <> OLD.NAN)
 BEGIN
-    IF :NEW.NAN <> :OLD.NAN THEN
-        :NEW.Noiztik := SYSDATE;
-    END IF;
+    :NEW.Noiztik := SYSDATE;
 END;
 
 SELECT Bastidore_zenbakia, NAN, Noiztik 
@@ -113,3 +112,31 @@ WHERE Bastidore_zenbakia = 'BAS-001';
 SELECT Bastidore_zenbakia, NAN, Noiztik 
 FROM IBILGAILUA 
 WHERE Bastidore_zenbakia = 'BAS-001';
+
+--5
+CREATE OR REPLACE TRIGGER trg_baimena_iraungitze
+BEFORE INSERT OR UPDATE OF Jaurtitze_data ON BAIMENA
+FOR EACH ROW
+WHEN (NEW.Iraungitze_data IS NULL)
+DECLARE
+    v_adina NUMBER;
+BEGIN
+    SELECT TRUNC(MONTHS_BETWEEN(SYSDATE, Jaiotze_data) / 12)
+      INTO v_adina
+      FROM PERTSONA
+     WHERE NAN = :NEW.NAN;
+
+    IF v_adina >= 65 THEN
+        :NEW.Iraungitze_data := ADD_MONTHS(:NEW.Jaurtitze_data, 60);
+    ELSE
+        :NEW.Iraungitze_data := ADD_MONTHS(:NEW.Jaurtitze_data, 120);
+    END IF;
+END;
+
+
+INSERT INTO BAIMENA VALUES ('R', '11111111A', DATE '2026-01-15', NULL);  -- 120 hilabete: 15/01/36
+INSERT INTO BAIMENA VALUES ('B', '99999999I', DATE '2026-01-15', NULL);   -- 60 hilabete: 15/01/31
+-- Ez du ikutuko
+INSERT INTO BAIMENA VALUES ('A3', '11111111A', DATE '2026-01-15', DATE '2030-01-01');
+
+SELECT * FROM BAIMENA where jaurtitze_data = DATE '2026-01-15'
