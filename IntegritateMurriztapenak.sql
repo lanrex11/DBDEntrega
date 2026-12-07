@@ -34,17 +34,30 @@ CHECK (
     AND
     (Karrozeria_mota <> 'Familiarra' OR Ateak = 5)
 );
---Baldintza hausten dutenak
-INSERT INTO AUTOA VALUES ('BAST004', 4, 'Coupé', 350.50);
-INSERT INTO AUTOA VALUES ('BAST005', 2, 'Sedan', 450.00);
-INSERT INTO AUTOA VALUES ('BAST006', 4, 'Familiarra', 600.00);
+--Ibilgailu berria
+INSERT INTO IBILGAILUA (Bastidore_zenbakia, Matrikula, Matrikulazio_urtea, Transmisioa, Motor_izena, NAN, Noiztik) 
+    VALUES ('BAS-007', '1234 CBA', 2026, 'Eskuzkoa',    'TSI-2.0',     '22222222B', DATE '2026-12-7');
+--Erorea: Famimiliar 4 ate
+INSERT INTO AUTOA (Bastidore_zenbakia, Ateak, Karrozeria_mota, Maletegiaren_bolumena) 
+    VALUES ('BAS-007', 4, 'Familiarra', 450.00);
+--Ondo: Familiar 5 ate
+INSERT INTO AUTOA (Bastidore_zenbakia, Ateak, Karrozeria_mota, Maletegiaren_bolumena) 
+    VALUES ('BAS-007', 5, 'Familiarra', 450.00);
 
 --5: Ate kopurua 1 eta 7 artean
 ALTER TABLE AUTOA
 ADD CONSTRAINT AUTOA_ATE_KOP
-CHECK (Ateak BETWEEN 1 AND 7);
+CHECK (Ateak BETWEEN 1 AND 7)
+ENABLE NOVALIDATE;
 
+INSERT INTO IBILGAILUA (Bastidore_zenbakia, Matrikula, Matrikulazio_urtea, Transmisioa, Motor_izena, NAN, Noiztik) 
+    VALUES ('BAST067', '1234 CAA', 2026, 'Eskuzkoa',    'TSI-2.0',     '22222222B', DATE '2026-12-7');
+--Arazoak
 INSERT INTO AUTOA VALUES ('BAST067', 8, 'Gran Coupé', 600.00);
+INSERT INTO AUTOA VALUES ('BAST067', 0, 'Gran Coupé', 600.00);
+--Ondo
+INSERT INTO AUTOA VALUES ('BAST067', 7, 'Limusina', 600.00);
+
 
 --6: PK aldatu baimen-berritzeak onartzeko
 ALTER TABLE BAIMENA 
@@ -52,4 +65,9 @@ ALTER TABLE BAIMENA
 ALTER TABLE BAIMENA 
     ADD CONSTRAINT BAIMENA_PK 
     PRIMARY KEY (Mota, NAN, Jaurtitze_data); 
+    
+
+--PK aldatu baino lehen arazoa, ondoren ondo.
+INSERT INTO BAIMENA (Mota, NAN, Jaurtitze_data, Iraungitze_data)
+  VALUES ('B',  '11111111A', DATE '2029-04-15', NULL);
 

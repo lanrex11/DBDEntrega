@@ -41,6 +41,15 @@ CREATE TABLE MEKANIKO (
         ON DELETE CASCADE
 );
 
+CREATE TABLE MEKANIKO_SOLDATA_LOGA (
+    Id              NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    NAN             VARCHAR(9)    NOT NULL,
+    GSZ             VARCHAR(30)   NOT NULL,
+    Soldata_zaharra DECIMAL(10,2),
+    Soldata_berria  DECIMAL(10,2),
+    Aldaketa_data   DATE          NOT NULL
+);
+
 CREATE TABLE LANGILE_SARITUAK (
     NAN           VARCHAR(9) PRIMARY KEY,
     Diru_kopurua  DECIMAL(10,2),
@@ -62,7 +71,7 @@ CREATE TABLE MOTOR (
 CREATE TABLE IBILGAILUA (
     Bastidore_zenbakia  VARCHAR(30) PRIMARY KEY,
     Matrikula           VARCHAR(15) NOT NULL UNIQUE,
-    Matrikulazio_urtea  INT,
+    Matrikulazio_urtea  NUMBER,
     Transmisioa         VARCHAR(30),
     Motor_izena         VARCHAR(50) NOT NULL,
     NAN                 VARCHAR(9)  NOT NULL,   -- (JABEA DA)
@@ -76,7 +85,7 @@ CREATE TABLE IBILGAILUA (
 -- =========================
 CREATE TABLE AUTOA (
     Bastidore_zenbakia    VARCHAR(30) PRIMARY KEY,
-    Ateak                 INT,
+    Ateak                 NUMBER,
     Karrozeria_mota       VARCHAR(30),
     Maletegiaren_bolumena DECIMAL(7,2),
     FOREIGN KEY (Bastidore_zenbakia) REFERENCES IBILGAILUA(Bastidore_zenbakia)

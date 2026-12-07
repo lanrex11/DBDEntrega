@@ -113,7 +113,7 @@ SELECT Bastidore_zenbakia, NAN, Noiztik
 FROM IBILGAILUA 
 WHERE Bastidore_zenbakia = 'BAS-001';
 
---5
+--5: Bainmemen iraungitze data automatikoa
 CREATE OR REPLACE TRIGGER trg_baimena_iraungitze
 BEFORE INSERT OR UPDATE OF Jaurtitze_data ON BAIMENA
 FOR EACH ROW
@@ -140,3 +140,15 @@ INSERT INTO BAIMENA VALUES ('B', '99999999I', DATE '2026-01-15', NULL);   -- 60 
 INSERT INTO BAIMENA VALUES ('A3', '11111111A', DATE '2026-01-15', DATE '2030-01-01');
 
 SELECT * FROM BAIMENA where jaurtitze_data = DATE '2026-01-15'
+
+--6: Mekanikoaren soldata aldatzean 
+CREATE OR REPLACE TRIGGER trg_soldata_aldaketa
+AFTER UPDATE OF Soldata ON MEKANIKO
+FOR EACH ROW
+WHEN (OLD.Soldata <> NEW.Soldata)
+BEGIN
+    INSERT INTO MEKANIKO_SOLDATA_LOGA
+        (NAN, GSZ, Soldata_zaharra, Soldata_berria, Aldaketa_data)
+    VALUES
+        (:OLD.NAN, :OLD.GSZ, :OLD.Soldata, :NEW.Soldata, SYSDATE);
+END;
