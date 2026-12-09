@@ -71,3 +71,12 @@ ALTER TABLE BAIMENA
 INSERT INTO BAIMENA (Mota, NAN, Jaurtitze_data, Iraungitze_data)
   VALUES ('B',  '11111111A', DATE '2029-04-15', NULL);
 
+
+--7 NAN formatu egokia:
+ALTER TABLE PERTSONA
+ADD CONSTRAINT NAN_FORMATUA
+CHECK (REGEXP_LIKE(NAN, '^[0-9]{8}[A-Z]$'));
+--Ona
+INSERT INTO PERTSONA (NAN, Izena, Abizena1, Jaiotze_data) VALUES ('84726351Z', 'Ane', 'Etxeberria', DATE '2004-05-17');
+-- Gaizki, 7 digitu
+INSERT INTO PERTSONA (NAN, Izena, Abizena1, Jaiotze_data) VALUES ('8472635Z', 'Unai', 'Aranburu', DATE '2003-11-02');

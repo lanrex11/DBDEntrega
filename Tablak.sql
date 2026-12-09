@@ -10,7 +10,7 @@ CREATE TABLE PERTSONA (
 );
 
 CREATE TABLE TELEFONO_ZENBAKIA (
-    NAN        VARCHAR(9),
+    NAN        VARCHAR(9) CHECK (REGEXP_LIKE(NAN, '^[0-9]{8}[A-Z]$')),
     Tfno_zbkia VARCHAR(15),
     PRIMARY KEY (NAN, Tfno_zbkia),
     FOREIGN KEY (NAN) REFERENCES PERTSONA(NAN)
@@ -19,7 +19,7 @@ CREATE TABLE TELEFONO_ZENBAKIA (
 
 CREATE TABLE BAIMENA (
     Mota             VARCHAR(30),
-    NAN              VARCHAR(9),
+    NAN              VARCHAR(9) CHECK (REGEXP_LIKE(NAN, '^[0-9]{8}[A-Z]$')),
     Jaurtitze_data   DATE NOT NULL,
     Iraungitze_data  DATE,
     PRIMARY KEY (Mota, NAN),
@@ -28,13 +28,13 @@ CREATE TABLE BAIMENA (
 );
 
 CREATE TABLE GIDARI (
-    NAN VARCHAR(9) PRIMARY KEY,
+    NAN VARCHAR(9) PRIMARY KEY CHECK (REGEXP_LIKE(NAN, '^[0-9]{8}[A-Z]$')),
     FOREIGN KEY (NAN) REFERENCES PERTSONA(NAN)
         ON DELETE CASCADE
 );
 
 CREATE TABLE MEKANIKO (
-    NAN      VARCHAR(9) PRIMARY KEY,
+    NAN      VARCHAR(9) PRIMARY KEY CHECK (REGEXP_LIKE(NAN, '^[0-9]{8}[A-Z]$')),
     GSZ      VARCHAR(30) NOT NULL UNIQUE,
     Soldata  DECIMAL(10,2),
     FOREIGN KEY (NAN) REFERENCES PERTSONA(NAN)
@@ -43,7 +43,7 @@ CREATE TABLE MEKANIKO (
 
 CREATE TABLE MEKANIKO_SOLDATA_LOGA (
     Id              NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    NAN             VARCHAR(9)    NOT NULL,
+    NAN             VARCHAR(9)    NOT NULL CHECK (REGEXP_LIKE(NAN, '^[0-9]{8}[A-Z]$')),
     GSZ             VARCHAR(30)   NOT NULL,
     Soldata_zaharra DECIMAL(10,2),
     Soldata_berria  DECIMAL(10,2),
@@ -51,7 +51,7 @@ CREATE TABLE MEKANIKO_SOLDATA_LOGA (
 );
 
 CREATE TABLE LANGILE_SARITUAK (
-    NAN           VARCHAR(9) PRIMARY KEY,
+    NAN           VARCHAR(9) PRIMARY KEY CHECK (REGEXP_LIKE(NAN, '^[0-9]{8}[A-Z]$')),
     Diru_kopurua  DECIMAL(10,2),
     Hilabetea     VARCHAR(20),
     FOREIGN KEY (NAN) REFERENCES PERTSONA(NAN)
@@ -74,7 +74,7 @@ CREATE TABLE IBILGAILUA (
     Matrikulazio_urtea  NUMBER,
     Transmisioa         VARCHAR(30),
     Motor_izena         VARCHAR(50) NOT NULL,
-    NAN                 VARCHAR(9)  NOT NULL,   -- (JABEA DA)
+    NAN                 VARCHAR(9)  NOT NULL CHECK (REGEXP_LIKE(NAN, '^[0-9]{8}[A-Z]$')),   -- (JABEA DA)
     Noiztik             DATE,
     FOREIGN KEY (Motor_izena) REFERENCES MOTOR(Motor_izena),
     FOREIGN KEY (NAN)         REFERENCES GIDARI(NAN)
@@ -119,7 +119,7 @@ CREATE TABLE PICK_UP (
 -- Erlazioak
 -- =========================
 CREATE TABLE GIDATZEN_DU (
-    NAN                 VARCHAR(9),
+    NAN                 VARCHAR(9) CHECK (REGEXP_LIKE(NAN, '^[0-9]{8}[A-Z]$')),
     Bastidore_zenbakia  VARCHAR(30),
     PRIMARY KEY (NAN, Bastidore_zenbakia),
     FOREIGN KEY (NAN) REFERENCES GIDARI(NAN),
@@ -130,8 +130,8 @@ CREATE TABLE KONPONKETA (
     Bastidore_zenbakia  VARCHAR(30),   -- KONPONTZEN DA (1,1)
     Hasiera_data        DATE,
     Bukaera_data        DATE,
-    GNAN                VARCHAR(9) NOT NULL,   -- EKARTZEN DU (1,1): gidari que lo lleva
-    MNAN                VARCHAR(9) NOT NULL,   -- KONPONTZEN DU (1,1): mekaniko que lo repara
+    GNAN                VARCHAR(9) NOT NULL CHECK (REGEXP_LIKE(GNAN, '^[0-9]{8}[A-Z]$')),   -- EKARTZEN DU (1,1): gidari que lo lleva
+    MNAN                VARCHAR(9) NOT NULL CHECK (REGEXP_LIKE(MNAN, '^[0-9]{8}[A-Z]$')),   -- KONPONTZEN DU (1,1): mekaniko que lo repara
     PRIMARY KEY (Bastidore_zenbakia, Hasiera_data),
     FOREIGN KEY (Bastidore_zenbakia) REFERENCES IBILGAILUA(Bastidore_zenbakia)
         ON DELETE CASCADE,
